@@ -1,6 +1,8 @@
+'use client';
+
 import React from 'react';
 import NGOSDOTile from './components/NGOSDOTile';
-import { TrendingUp, Users, Zap, Heart } from 'lucide-react';
+import { TrendingUp, Users, Zap } from 'lucide-react';
 
 export default function App() {
   return (
@@ -89,11 +91,7 @@ export default function App() {
 
             {/* Right Interactive Tile Column */}
             <div className="lg:col-span-7 sticky top-28">
-               {/* 
-                  This is the extracted component. 
-                  It replaces the original HTML block. 
-               */}
-              <NGOSDOTile />
+               <NGOSDOTile />
             </div>
           </div>
 
