@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Activity, 
   ArrowUpRight, 
-  ShieldCheck, 
   Zap, 
   Cpu, 
   Globe, 
@@ -73,7 +72,7 @@ export default function NGOSDOTile() {
   ];
 
   return (
-    <div className="relative w-full aspect-square rounded-[2.5rem] overflow-hidden bg-white flex flex-col font-sans group shadow-2xl border border-gray-100 ring-1 ring-gray-900/5">
+    <div className="relative w-full max-w-[600px] aspect-square mx-auto rounded-[2.5rem] overflow-hidden bg-white flex flex-col font-sans group shadow-2xl border border-gray-100 ring-1 ring-gray-900/5">
       {/* --- BACKGROUND FX --- */}
       <div 
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
@@ -232,7 +231,17 @@ export default function NGOSDOTile() {
                 <div className="pr-2">
                   <div className={`flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-full ${isActive ? 'bg-gray-100 text-gray-600' : 'bg-transparent text-gray-400'}`}>
                     {stat.trend}
-                    <ArrowUpRight size={10} />
+                    <AnimatePresence mode="wait">
+                      {isActive && (
+                        <motion.div
+                          initial={{ opacity: 0, x: -5 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -5 }}
+                        >
+                          <ArrowUpRight size={10} />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 </div>
               </motion.div>
